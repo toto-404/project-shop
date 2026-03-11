@@ -1,0 +1,27 @@
+# Build results
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# Visual Studio
+.vs/
+.vscode/
+*.sln.iml
+*.user
+*.userosscache
+
+# Dependencies
+packages/
+.nuget/
+
+# IDE
+*.csproj.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
