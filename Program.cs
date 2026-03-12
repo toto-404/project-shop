@@ -203,14 +203,7 @@ class ProductId
     private int id;
     private string? name;
     private double price;
-    static int nextId;
-
-    //constructeur pour initialiser l'identifiant du produit
-    public ProductId()
-    {
-        nextId++;
-        id = nextId;
-    }
+    static int nextId = 0;
 
     //l'id avec propriété en lecture seule
 
@@ -230,6 +223,15 @@ class ProductId
     {
         get {return price;}
         set {price = value;}
+    }
+
+    //constructeur pour initialiser l'id automatiquement
+    public ProductId(string? name, double price)
+    {
+        this.name = name;
+        this.price = price;
+        nextId++;
+        this.Id = nextId;  
     }
 }
 
@@ -324,15 +326,20 @@ class Program
         Console.WriteLine($"Nom: {clothing.Name}");
         Console.WriteLine($"Description: {clothing.Description}");
 
-        //cree un produit avec un identifiant en utilisant la classe productId
+        //cree un produit avec un identifiant en utilisant la classe productId avec le constructeur pour initialiser l'id automatiquement
 
-        ProductId id = new ProductId();
+        ProductId laptop  = new ProductId("Laptop",600.00);
+        
+        // ProductId smartphone  = new ProductId("Smartphone",800.00);
+        //affiche les valeurs du produit avec l'identifiant en utilisant les propriétés
 
-        //l'id à ajouter avec le constructeur
-        id.Name = "Tablet";
-        id.Price = 600.00;
+        Console.WriteLine($"Id: {laptop.Id}");
+        Console.WriteLine($"Nom: {laptop.Name}");
+        Console.WriteLine($"Prix: {laptop.Price}");
 
-
+        // Console.WriteLine($"Id: {smartphone.Id}");
+        // Console.WriteLine($"Nom: {smartphone.Name}");
+        // Console.WriteLine($"Prix: {smartphone.Price}");
 
 
     }
